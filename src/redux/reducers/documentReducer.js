@@ -48,8 +48,6 @@ export default function (state = initialState, action) {
       return {
         ...state,
         filename: action.payload,
-        url: null,
-        textParameter: null,
       };
     case SET_DOCUMENT_URL:
       return {
