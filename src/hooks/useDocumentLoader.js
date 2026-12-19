@@ -15,7 +15,8 @@ export const useDocumentLoader = (
 
     const loadDocumentFromUrl = async (url) => {
       try {
-        const { data: text } = await axios.get(url);
+        // Without responseType axios parses JSON documents, but the editor needs the original text
+        const { data: text } = await axios.get(url, { responseType: 'text' });
         updateEditorAndState(text);
       } catch (e) {
         console.error('Error loading document from URL:', e);
