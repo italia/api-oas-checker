@@ -29,8 +29,10 @@ export default function (state = initialState, action) {
       return {
         ...state,
         text: action.text,
+        // Invalidate the document source in order to allow the reload of the same one if the text has been changed
         textParameter: null,
-        url: null, // Invalidate document url in order to allow the reload of the same url if the text has been changed
+        file: null,
+        url: null,
       };
     case FOCUS_DOCUMENT_LINE:
       return {
@@ -48,8 +50,6 @@ export default function (state = initialState, action) {
       return {
         ...state,
         filename: action.payload,
-        url: null,
-        textParameter: null,
       };
     case SET_DOCUMENT_URL:
       return {
