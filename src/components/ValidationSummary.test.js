@@ -16,4 +16,16 @@ describe('ValidationSummary', () => {
     expect(screen.queryByTestId('errors-badge').textContent.includes('1')).toBeTruthy();
     expect(screen.queryByTestId('warnings-badge').textContent.includes('2')).toBeTruthy();
   });
+
+  it('counts info results as infos, not as warnings', () => {
+    render(<ValidationSummary />, {
+      initialState: {
+        validationState: {
+          results: [...validationResultsMock, { ...validationResultsMock[0], severity: 2 }],
+        },
+      },
+    });
+    expect(screen.queryByText('2 warnings')).not.toBeNull();
+    expect(screen.queryByText('1 infos')).not.toBeNull();
+  });
 });
