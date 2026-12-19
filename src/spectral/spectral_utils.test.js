@@ -1,9 +1,21 @@
 /* eslint-disable sonarjs/no-duplicate-string */
 
 import { duplicatedValidationResultsMock } from '../mocks/validationResultsMock.js';
-import { getSeverityByLineMap, getUniqueValidationResults, getValidationResultKey } from './spectral_utils.js';
+import { ERROR, HINT, INFO, WARNING } from '../utils.mjs';
+import {
+  getSeverityByLineMap,
+  getUniqueValidationResults,
+  getValidationResultKey,
+  getValidationResultType,
+} from './spectral_utils.js';
 
 describe('Utils', () => {
+  describe('getValidationResultType', () => {
+    it('maps each Spectral severity to its type', () => {
+      expect([0, 1, 2, 3].map(getValidationResultType)).toEqual([ERROR, WARNING, INFO, HINT]);
+    });
+  });
+
   describe('getSeverityByLineMap', () => {
     it('returns severity 0 for line 8', () => {
       const validationResults = [

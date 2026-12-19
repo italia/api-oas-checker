@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { ERROR, HINT, WARNING } from '../utils.mjs';
+import { ERROR, HINT, INFO, WARNING } from '../utils.mjs';
 
 export const getValidationResultType = (severity) => {
   switch (severity) {
@@ -8,7 +8,7 @@ export const getValidationResultType = (severity) => {
     case 1:
       return WARNING;
     case 2:
-      return WARNING;
+      return INFO;
     case 3:
       return HINT;
     default:
